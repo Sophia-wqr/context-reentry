@@ -1,4 +1,4 @@
-# context-checkpoint-v0.3
+# context-checkpoint
 
 一个面向 Codex 的阶段成果可视化 Skill：把长对话中的已验证结论、证据边界、结构关系和下一步动作，整理成可恢复的 HTML 页面、Markdown 旁注和 JSON 规格。
 
