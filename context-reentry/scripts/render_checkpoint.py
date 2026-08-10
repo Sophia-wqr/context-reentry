@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a Context checkpoint as PNG, workspace Markdown, and normalized JSON."""
+"""Render a Context Reentry checkpoint as PNG, workspace Markdown, and normalized JSON."""
 
 from __future__ import annotations
 
@@ -816,7 +816,7 @@ def main() -> int:
         output_root = args.output_root.expanduser() if args.output_root else Path.cwd() / "outputs" / "Context" / slugify(spec["project"])
         result = write_artifacts(spec, tokens, output_root)
     except (ValueError, RuntimeError, OSError, KeyError) as exc:
-        print(f"context-checkpoint: {exc}", file=sys.stderr)
+        print(f"context-reentry: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0

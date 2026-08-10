@@ -1,4 +1,4 @@
-# context-checkpoint
+# 重新进入上下文（Context Reentry）
 
 把长对话中已经形成的一项阶段成果，整理成可恢复的 HTML 页面、Markdown 旁注和 JSON 规格。
 
@@ -45,15 +45,15 @@ HTML 是主要阅读产物；Markdown 保存证据边界、来源和下一步；
 
 ## 使用
 
-将仓库中的 `context-checkpoint/` 目录安装到 Codex 的 skills 目录，然后输入：
+将仓库中的 `context-reentry/` 目录安装到 Codex 的 skills 目录，然后输入：
 
 ```text
-使用 $context-checkpoint，把当前阶段成果整理成一个
+使用 $context-reentry，把当前阶段成果整理成一个
 decision-checkpoint，并保存 HTML、Markdown 和 JSON。
 区分事实、推断、开放问题和下一步动作。
 ```
 
-也可以直接把 [context-checkpoint/](https://github.com/Sophia-wqr/context-checkpoint-v0.3/tree/main/context-checkpoint) 目录交给支持 Agent Skills 的 Agent 安装。
+也可以直接把 [context-reentry/](https://github.com/Sophia-wqr/context-reentry/tree/main/context-reentry) 目录交给支持 Agent Skills 的 Agent 安装。
 
 适合的自然语言请求包括：
 
@@ -68,10 +68,10 @@ decision-checkpoint，并保存 HTML、Markdown 和 JSON。
 
 ## 文件与渲染
 
-Agent 根据 [checkpoint-spec.md](./context-checkpoint/references/checkpoint-spec.md) 创建 JSON 规格，通常先写入工作区的 `work/` 目录，再运行 HTML 渲染器：
+Agent 根据 [checkpoint-spec.md](./context-reentry/references/checkpoint-spec.md) 创建 JSON 规格，通常先写入工作区的 `work/` 目录，再运行 HTML 渲染器：
 
 ```bash
-python3 context-checkpoint/scripts/render_checkpoint_html.py \
+python3 context-reentry/scripts/render_checkpoint_html.py \
   --input <checkpoint.json>
 ```
 
@@ -90,7 +90,7 @@ python3 context-checkpoint/scripts/render_checkpoint_html.py \
 ## 目录
 
 ```text
-context-checkpoint/
+context-reentry/
 ├── SKILL.md
 ├── agents/openai.yaml
 ├── assets/
@@ -103,7 +103,7 @@ context-checkpoint/
 在发布前运行 Codex Skill 校验器：
 
 ```bash
-python3 <skill-creator>/scripts/quick_validate.py context-checkpoint
+python3 <skill-creator>/scripts/quick_validate.py context-reentry
 ```
 
 当前发布版本：`v0.3`。
