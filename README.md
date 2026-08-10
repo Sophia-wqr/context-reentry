@@ -53,7 +53,7 @@ decision-checkpoint，并保存 HTML、Markdown 和 JSON。
 区分事实、推断、开放问题和下一步动作。
 ```
 
-也可以直接把 [context-reentry/](https://github.com/Sophia-wqr/context-checkpoint-v0.3/tree/main/context-reentry) 目录交给支持 Agent Skills 的 Agent 安装。
+也可以直接把 [context-reentry/](https://github.com/Sophia-wqr/context-reentry/tree/main/context-reentry) 目录交给支持 Agent Skills 的 Agent 安装。
 
 适合的自然语言请求包括：
 
