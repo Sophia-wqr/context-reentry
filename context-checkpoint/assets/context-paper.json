@@ -1,0 +1,54 @@
+{
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "margin_x": 96,
+    "footer_y": 842
+  },
+  "colors": {
+    "paper": "#F6F0DE",
+    "paper_deep": "#EDE5CF",
+    "ink": "#526371",
+    "ink_dark": "#344751",
+    "muted": "#99A09F",
+    "line": "#D9D0B9",
+    "teal": "#087C77",
+    "green": "#94B25A",
+    "violet": "#9977E8",
+    "blue": "#4CB3CF",
+    "orange": "#F08B3E",
+    "coral": "#D96750",
+    "gray": "#A7AEAC"
+  },
+  "font_candidates": {
+    "body": [
+      "/System/Library/Fonts/STHeiti Light.ttc",
+      "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+      "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+      "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+      "C:/Windows/Fonts/msyh.ttc",
+      "C:/Windows/Fonts/simhei.ttf"
+    ],
+    "bold": [
+      "/System/Library/Fonts/STHeiti Medium.ttc",
+      "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+      "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+      "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
+      "C:/Windows/Fonts/msyhbd.ttc",
+      "C:/Windows/Fonts/simhei.ttf"
+    ],
+    "display": [
+      "/System/Library/Fonts/Supplemental/Songti.ttc",
+      "/System/Library/Fonts/STHeiti Medium.ttc",
+      "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
+      "/usr/share/fonts/truetype/noto/NotoSerifCJK-Bold.ttc",
+      "C:/Windows/Fonts/simhei.ttf"
+    ],
+    "utility": [
+      "/System/Library/Fonts/Menlo.ttc",
+      "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+      "C:/Windows/Fonts/consola.ttf",
+      "/System/Library/Fonts/Supplemental/Arial.ttf"
+    ]
+  }
+}
