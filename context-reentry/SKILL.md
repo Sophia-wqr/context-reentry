@@ -1,9 +1,9 @@
 ---
-name: context-checkpoint
+name: context-reentry
 description: Render reusable stage results from long AI conversations into a scrollable, responsive HTML checkpoint page plus searchable workspace Markdown and JSON. Use when the user asks to checkpoint, save current progress, visualize a stage result, turn a long conversation into a comparison table, mind map, chart, evidence chain, source table, or multi-section result page, preserve context before an interruption, or resume prior work. Also use after a meaningful verified milestone when the user explicitly wants a reusable visual artifact. Do not use for ordinary short summaries that have no visualization or persistence intent.
 ---
 
-# Context Checkpoint
+# Context Reentry
 
 Turn one reusable stage result into one self-explanatory, scrollable HTML page. Treat the page shown or linked in chat as the primary product and the workspace Markdown note as its searchable, recoverable sidecar.
 
