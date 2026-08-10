@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Check Python syntax
+        run: python -m compileall -q context-checkpoint/scripts
+
+      - name: Check skill metadata and repository paths
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("context-checkpoint")
+          required_paths = [
+              root / "SKILL.md",
+              root / "agents/openai.yaml",
+              root / "assets/context-paper.json",
+              root / "references/checkpoint-spec.md",
+              root / "scripts/render_checkpoint_html.py",
+              root / "scripts/render_checkpoint.py",
+          ]
+          missing = [str(path) for path in required_paths if not path.is_file()]
+          if missing:
+              raise SystemExit(f"Missing required files: {missing}")
+
+          skill_text = (root / "SKILL.md").read_text(encoding="utf-8")
+          parts = skill_text.split("---", 2)
+          if len(parts) != 3 or parts[0].strip():
+              raise SystemExit("SKILL.md must start with YAML frontmatter.")
+          frontmatter = {}
+          for line in parts[1].splitlines():
+              if ":" in line:
+                  key, value = line.split(":", 1)
+                  frontmatter[key.strip()] = value.strip().strip('"')
+          if frontmatter.get("name") != "context-checkpoint":
+              raise SystemExit("SKILL.md has an invalid name.")
+          if len(frontmatter.get("description", "")) < 80:
+              raise SystemExit("SKILL.md description is missing or too short.")
+
+          agent_config = (root / "agents/openai.yaml").read_text(encoding="utf-8")
+          for field in ("display_name:", "short_description:", "default_prompt:", "$context-checkpoint"):
+              if field not in agent_config:
+                  raise SystemExit(f"agents/openai.yaml is missing {field!r}.")
+
+          style_tokens = json.loads((root / "assets/context-paper.json").read_text(encoding="utf-8"))
+          for field in ("canvas", "colors", "font_candidates"):
+              if field not in style_tokens:
+                  raise SystemExit(f"context-paper.json is missing {field!r}.")
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          for phrase in ("outputs/Context/<project>/", "checkpoint-spec.md", "decision-checkpoint"):
+              if phrase not in readme:
+                  raise SystemExit(f"README.md is missing {phrase!r}.")
+
+          print("Skill metadata, paths, assets, and README references are valid.")
+          PY
+
+      - name: Validate bundled JSON
+        run: python -m json.tool context-checkpoint/assets/context-paper.json > /dev/null
+
+      - name: Check renderer command
+        run: python context-checkpoint/scripts/render_checkpoint_html.py --help
+
+      - name: Render a minimal checkpoint
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          fixture = {
+              "id": "CP-900",
+              "project": "ci",
+              "title": "CI render smoke test",
+              "summary": "The renderer can produce a reusable checkpoint.",
+              "visual_type": "decision-checkpoint",
+              "status": "confirmed",
+              "evidence_boundary": "This fixture checks the renderer contract only.",
+              "confirmed": ["The specification is valid."],
+              "evidence": ["HTML, Markdown, and JSON are generated."],
+              "next_actions": ["Review the generated page when the renderer changes."],
+          }
+          path = Path(os.environ["RUNNER_TEMP"]) / "checkpoint.json"
+          path.write_text(json.dumps(fixture, ensure_ascii=False), encoding="utf-8")
+          PY
+
+          output_root="$RUNNER_TEMP/context-output"
+          fragment="$RUNNER_TEMP/context-fragment.html"
+          python context-checkpoint/scripts/render_checkpoint_html.py \
+            --input "$RUNNER_TEMP/checkpoint.json" \
+            --output-root "$output_root" \
+            --fragment-output "$fragment"
+
+          test -s "$output_root/pages/CP-900-CI-render-smoke-test.html"
+          test -s "$output_root/checkpoints/CP-900-CI-render-smoke-test.md"
+          test -s "$output_root/specs/CP-900-CI-render-smoke-test.json"
+          test -s "$fragment"
+          python -m json.tool "$output_root/specs/CP-900-CI-render-smoke-test.json" > /dev/null
