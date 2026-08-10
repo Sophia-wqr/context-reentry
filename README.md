@@ -1,31 +1,66 @@
 # context-checkpoint
 
-一个面向 Codex 的阶段成果可视化 Skill：把长对话中的已验证结论、证据边界、结构关系和下一步动作，整理成可恢复的 HTML 页面、Markdown 旁注和 JSON 规格。
+把长对话中已经形成的一项阶段成果，整理成可恢复的 HTML 页面、Markdown 旁注和 JSON 规格。
 
-## 能做什么
+## 适合什么时候使用
 
-- 生成离线可打开、可滚动的响应式 HTML checkpoint 页面
-- 将研究比较、证据链、结构图、决策状态和关键词统计结构化
-- 明确区分原文发现、产品推论、开放问题与下一步动作
-- 支持从 JSON 规格重新生成页面，便于迭代和复盘
-- 默认只写入当前工作区，不自动写入 Obsidian
+- 保存一个已经形成的阶段结论
+- 把研究比较整理成对比矩阵和证据链
+- 把复杂讨论整理成结构图或决策状态
+- 在切换对话、暂停任务或准备交接前保存当前现场
+- 需要之后从 JSON 重新生成或迭代页面
 
-## 目录
+## 不适合什么时候使用
+
+- 普通短摘要或单个问答
+- 没有持久化需求的文字润色
+- 没有真实数据支撑的图表
+- 要求它自动补全缺失来源、数字或完成状态的场景
+
+它不会自动保存每一轮对话，不会自动恢复缺失上下文，也不会替用户完成最终核验和判断。
+
+## 输出物
+
+默认写入当前工作区的 `outputs/Context/<project>/`：
 
 ```text
-context-checkpoint/
-├── SKILL.md
-├── agents/openai.yaml
-├── assets/
-├── references/checkpoint-spec.md
-└── scripts/
+pages/<id>-<slug>.html          # 可滚动、离线可打开的主页面
+checkpoints/<id>-<slug>.md      # 可搜索、可恢复的旁注
+specs/<id>-<slug>.json          # 可重新渲染的规格文件
 ```
+
+HTML 是主要阅读产物；Markdown 保存证据边界、来源和下一步；JSON 用于重新生成页面。
+
+页面根据成果形状选择四种类型：
+
+- `data-overview`：数值概览
+- `comparison-matrix`：研究比较与证据链
+- `structure-map`：有序结构或概念骨架
+- `decision-checkpoint`：当前已确认结果、证据、开放问题和下一步
 
 ## 使用
 
-将 `context-checkpoint/` 安装到 Codex 的 skills 目录，然后在长对话中要求 Codex 保存阶段成果、生成可视化 checkpoint，或把一组来源整理为对比表和证据链。
+将仓库中的 `context-checkpoint/` 目录安装到 Codex 的 skills 目录，然后向 Codex 输入：
 
-HTML 渲染器默认把结果写入当前工作区的 `outputs/Context/`；它不会自动发现或写入 Obsidian。
+```text
+使用 $context-checkpoint，把当前阶段成果整理成一个
+decision-checkpoint，并保存 HTML、Markdown 和 JSON。
+区分事实、推断、开放问题和下一步动作。
+```
+
+也可以将 [context-checkpoint/](https://github.com/Sophia-wqr/context-checkpoint-v0.3/tree/main/context-checkpoint) 目录交给支持 Agent Skills 的 Agent 安装。
+
+详细字段和页面类型见
+[checkpoint-spec.md](./context-checkpoint/references/checkpoint-spec.md)。
+
+## 事实与质量边界
+
+- 不捏造数字、来源、证据或完成状态
+- 每个页面只保留一个中心结论
+- 研究发现与产品推论必须分开
+- 不自动写入 Obsidian 或其他外部笔记系统
+- 不为了“看起来像 dashboard”而硬加图表
+- 交付前检查桌面和窄屏布局、表格溢出、来源链接和交互可用性
 
 ## 校验
 
