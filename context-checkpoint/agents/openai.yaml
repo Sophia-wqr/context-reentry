@@ -1,4 +1,0 @@
-interface:
-  display_name: "Context 阶段成果"
-  short_description: "把长对话的阶段成果整理成可滚动的 HTML 可视化页面"
-  default_prompt: "使用 $context-checkpoint 把当前阶段成果生成可滚动的 HTML 页面，并在当前工作区保存 Markdown 和 JSON。"

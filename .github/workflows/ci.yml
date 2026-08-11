@@ -29,7 +29,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Check Python syntax
-        run: python -m compileall -q context-checkpoint/scripts
+        run: python -m compileall -q context-reentry/scripts
 
       - name: Check skill metadata and repository paths
         run: |
@@ -37,7 +37,7 @@ jobs:
           import json
           from pathlib import Path
 
-          root = Path("context-checkpoint")
+          root = Path("context-reentry")
           required_paths = [
               root / "SKILL.md",
               root / "agents/openai.yaml",
@@ -59,13 +59,13 @@ jobs:
               if ":" in line:
                   key, value = line.split(":", 1)
                   frontmatter[key.strip()] = value.strip().strip('"')
-          if frontmatter.get("name") != "context-checkpoint":
+          if frontmatter.get("name") != "context-reentry":
               raise SystemExit("SKILL.md has an invalid name.")
           if len(frontmatter.get("description", "")) < 80:
               raise SystemExit("SKILL.md description is missing or too short.")
 
           agent_config = (root / "agents/openai.yaml").read_text(encoding="utf-8")
-          for field in ("display_name:", "short_description:", "default_prompt:", "$context-checkpoint"):
+          for field in ("display_name:", "short_description:", "default_prompt:", "$context-reentry"):
               if field not in agent_config:
                   raise SystemExit(f"agents/openai.yaml is missing {field!r}.")
 
@@ -83,10 +83,10 @@ jobs:
           PY
 
       - name: Validate bundled JSON
-        run: python -m json.tool context-checkpoint/assets/context-paper.json > /dev/null
+        run: python -m json.tool context-reentry/assets/context-paper.json > /dev/null
 
       - name: Check renderer command
-        run: python context-checkpoint/scripts/render_checkpoint_html.py --help
+        run: python context-reentry/scripts/render_checkpoint_html.py --help
 
       - name: Render a minimal checkpoint
         run: |
@@ -113,7 +113,7 @@ jobs:
 
           output_root="$RUNNER_TEMP/context-output"
           fragment="$RUNNER_TEMP/context-fragment.html"
-          python context-checkpoint/scripts/render_checkpoint_html.py \
+          python context-reentry/scripts/render_checkpoint_html.py \
             --input "$RUNNER_TEMP/checkpoint.json" \
             --output-root "$output_root" \
             --fragment-output "$fragment"
