@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a Context checkpoint as a self-contained HTML page, Markdown, and JSON."""
+"""Render a Context Reentry artifact as a self-contained HTML page, Markdown, and JSON."""
 
 from __future__ import annotations
 
@@ -499,13 +499,13 @@ def render_root(spec: dict[str, Any], root_id: str, style_vars: str) -> str:
 
 
 def render_fragment(spec: dict[str, Any], tokens: dict[str, Any], skill_root: Path) -> str:
-    root_id = "context-checkpoint-" + spec["id"].lower()
+    root_id = "context-reentry-" + spec["id"].lower()
     css, style_vars = css_for(root_id, tokens, skill_root)
     return f'<style>\n{css}\n</style>\n{render_root(spec, root_id, style_vars)}\n<script>\n{interaction_script(root_id)}\n</script>\n'
 
 
 def render_document(spec: dict[str, Any], tokens: dict[str, Any], skill_root: Path) -> str:
-    root_id = "context-checkpoint-" + spec["id"].lower()
+    root_id = "context-reentry-" + spec["id"].lower()
     css, style_vars = css_for(root_id, tokens, skill_root)
     paper = tokens.get("colors", {}).get("paper", "#F6F0DE")
     return f'''<!doctype html>
@@ -608,7 +608,7 @@ def main() -> int:
         output_root = args.output_root.expanduser() if args.output_root else Path.cwd() / "outputs" / "Context" / slugify(spec["project"])
         result = write_artifacts(spec, tokens, output_root, skill_root, args.fragment_output)
     except (ValueError, RuntimeError, OSError, KeyError) as exc:
-        print(f"context-checkpoint: {exc}", file=sys.stderr)
+        print(f"context-reentry: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
